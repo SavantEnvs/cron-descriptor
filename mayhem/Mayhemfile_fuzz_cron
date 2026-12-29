@@ -1,0 +1,10 @@
+project: savantenvs/cron-descriptor
+target: fuzz-cron
+testsuite:
+    - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+    - file://mayhem/fuzz-cron/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_cron
+    libfuzzer: true
+    timeout: 12
